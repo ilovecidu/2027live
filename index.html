@@ -96,6 +96,15 @@ html:has(.flow){height:auto}
 .flow #go{position:sticky;top:0;z-index:7}
 .flow #bar{position:sticky;bottom:0;z-index:7}
 .flow.pure #bar{position:fixed}
+/* 一大多小（電腦）：左邊大台，右邊分頁加預覽，只有右邊會捲 */
+.split{position:relative}
+.split #wall{overflow-y:auto;align-content:start;justify-content:space-between;padding-top:var(--gh);scrollbar-width:thin;scrollbar-color:#4a4453 #0a090b}
+.split .tv.main{grid-area:1/1/-1/2;align-self:start;position:sticky;top:calc(var(--mt) - var(--gh));margin-top:calc(var(--mt) - var(--gh))}
+.split #go{position:absolute;right:0;z-index:7}
+.split #go button{flex:1;width:auto}
+.split.pure #wall{padding-top:0;justify-content:center}
+.split.pure .tv:not(.main){display:none}
+.split.pure .tv.main{margin-top:var(--mt);top:0}
 /* 一大一小：電腦上是子母畫面，小台疊在右下角 */
 @media not all and (max-width:760px) and (orientation:portrait){
 .pip .tv:not(.main){position:absolute;right:calc((100% - var(--bw))/2 + 24px);bottom:calc((100% - var(--bh))/2 + 46px);width:calc(var(--bw)*.27);z-index:6;border-radius:6px;box-shadow:0 0 0 2px #ffcf4a,0 8px 28px #000}
@@ -366,21 +375,30 @@ function tile(id){
 }
 // 算出每台的寬度，讓畫面永遠是 16:9（外框左右共 8px，台名列加上緣共 st）
 function size(){
+  const split=!phone.matches&&lay()==='一大多小';document.body.classList.toggle('split',split);
+  if(!split){$('go').style.cssText='';wall.style.gridTemplateRows=''}
   if(phone.matches)return;
   const W=wall.clientWidth,H=wall.clientHeight,g=6,low=innerHeight<=500,st=(low?20:28)+4;
   const wide=h=>(h-st)*16/9+8,high=w=>(w-8)*9/16+st,L=lay();
   let bw=Math.min(W,wide(H)),grid;
   if(L==='一大一小')grid=bw+'px';
-  else if(L==='一大多小'){bw=low?Math.min(W,wide(innerHeight-36)):W;grid='repeat(3,minmax(0,1fr))'}
+  else if(L==='一大多小'){
+    const go=$('go'),pure=document.body.classList.contains('pure'),rw=Math.max(200,Math.min(420,Math.max(W*.24,W-wide(H)-g)));
+    bw=pure?Math.min(W,wide(H)):Math.min(W-rw-g,wide(H));
+    grid=pure?bw+'px':`minmax(0,1fr) ${rw}px`;
+    wall.style.gridTemplateRows=pure?'auto':`repeat(${tiles.length-1},${high(rw)}px)`;
+    go.style.top=wall.offsetTop+'px';go.style.width=rw+wall.offsetWidth-W+'px';
+    wall.style.setProperty('--gh',go.offsetHeight+'px');wall.style.setProperty('--mt',Math.max(0,(H-high(bw))/2)+'px');
+  }
   else{const c=LAY[L][0],sw=Math.min((W-(c-1)*g)/c,wide((H-(c-1)*g)/c));grid=`repeat(${c},${sw}px)`}
   wall.style.gridTemplateColumns=grid;
   wall.style.setProperty('--bw',bw+'px');wall.style.setProperty('--bh',high(bw)+'px');
 }
 new ResizeObserver(size).observe(wall);
 function build(){
-  const [cols,N]=LAY[lay()],n=lay()==='一大多小'&&!phone.matches?16:N; // 電腦一排三個、手機一排兩個，都剛好排滿
+  const [cols,N]=LAY[lay()],n=N;
   for(const i of [TPE,...EVE,...CH.map(c=>c.id)])if(S.ids.length<17&&!S.ids.includes(i))S.ids.push(i);
-  document.body.classList.toggle('flow',phone.matches||lay()==='一大多小');
+  document.body.classList.toggle('flow',phone.matches);
   if(tiles.length&&main&&tiles.indexOf(main)>=n)main=null;
   // 只增減需要的格子，已經在播的不重新載入
   while(tiles.length>n){const t=tiles.pop();if(audio===t)audio=null;io.unobserve(t.el);t.el.remove()}
@@ -418,7 +436,7 @@ addEventListener('keydown',e=>{
   const i=tiles.indexOf(main),k=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:/^[1-8]$/.test(e.key)&&+e.key<=tiles.length?e.key-1:null;
   if(k===null)return;e.preventDefault();star(tiles[(k+tiles.length)%tiles.length])});
 // 全螢幕時順便收起選單，動一下滑鼠會回來
-addEventListener('fullscreenchange',()=>document.body.classList.toggle('pure',!!document.fullscreenElement));
+addEventListener('fullscreenchange',()=>{document.body.classList.toggle('pure',!!document.fullscreenElement);size()});
 $('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
 const dur=ms=>{const s=Math.max(0,Math.ceil(ms/1e3)),p=x=>String(x).padStart(2,'0');return p(s/3600|0)+':'+p((s/60|0)%60)+':'+p(s%60)};
 // 上方分頁：換整面牆。回到「晚會」時，自動換台會恢復（除非自己按過關閉）
@@ -430,7 +448,7 @@ for(const k in TAB){
     S.ids=(on&&i>=0?SHOW[i].ids:PRE[k]()).slice(0,17);if(on)at=i;
     build();
     if(one())enlarge(tiles[0]);if(audio&&audio!==tiles[0])listen(tiles[0]);
-    scrollTo({top:0,behavior:'smooth'});chipState();
+    scrollTo({top:0,behavior:'smooth'});wall.scrollTop=0;chipState();
   };
 }
 function chipState(){for(const b of $('go').children)b.setAttribute('aria-pressed',b.dataset.k===(S.auto!==false?'台灣晚會':S.tab||'台灣晚會'))}
