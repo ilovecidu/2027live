@@ -34,9 +34,9 @@ button,select{font:inherit;color:inherit;background:#26232b;border:0;border-radi
 button:hover,select:hover{background:#3a3541}
 button[aria-pressed=true]{background:#e0342b;color:#fff}
 :focus-visible{outline:2px solid #ffcf4a;outline-offset:1px}
-#wall{flex:1;min-height:0;display:grid;gap:3px;position:relative}
+#wall{flex:1;min-height:0;display:grid;gap:6px;position:relative;justify-content:center;align-content:center;background:#0a090b}
 .tv{display:flex;flex-direction:column;min-height:0;background:#141216;padding:4px 4px 0}
-.scr{flex:1;min-height:0;position:relative;overflow:hidden;background:#000;cursor:pointer}
+.scr{flex:none;aspect-ratio:16/9;position:relative;overflow:hidden;background:#000;cursor:pointer}
 .scr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 /* 映像管：四邊微凸、掃描線、暗角、玻璃反光 */
 .crt .scr{clip-path:url(#tube)}
@@ -50,15 +50,17 @@ background:radial-gradient(120% 90% at 28% -12%,#ffffff1c,#fff0 48%),radial-grad
 .wait small{font-size:13px;font-weight:400;color:#c3cbe0}
 .wait a{color:#ffcf4a;font-size:13px;font-weight:400}
 .strip{position:relative;display:flex;align-items:center;height:28px;flex:none}
-.strip select{flex:1;appearance:none;background:none;height:28px;padding:0 6px;font-size:15px;font-weight:600;text-align:center;text-align-last:center;text-overflow:ellipsis}
+.strip select{flex:1;appearance:none;background:none;height:28px;padding:0 22px;font-size:15px;font-weight:600;text-align:center;text-align-last:center;text-overflow:ellipsis}
+.strip::after{content:"";position:absolute;right:10px;top:50%;translate:0 -65%;width:7px;height:7px;border:solid #b9b2c2;border-width:0 2px 2px 0;rotate:45deg;pointer-events:none}
+.strip:hover select{background:#26232b}
 .strip option,.strip optgroup{background:#17151b}
 .ctl{position:absolute;right:2px;display:flex;gap:4px;opacity:0;background:#141216;padding-left:6px}
 .tv:hover .ctl,.ctl:focus-within{opacity:1}
 .ctl button{height:24px;font-size:13px;padding:0 8px}
 .tv.on .strip select{color:#ffcf4a}
-.tv.full{position:absolute;inset:0;z-index:5}
-.tv.main{grid-area:1/1/4/4}
-.one .tv:not(.main) .scr::after{content:"換到大格";position:absolute;z-index:4;left:50%;top:50%;translate:-50% -50%;padding:6px 14px;border-radius:4px;background:#ffcf4a;color:#1b1400;font-weight:700;opacity:0;pointer-events:none}
+.tv.full{position:absolute;top:0;left:50%;translate:-50% 0;width:var(--bw);z-index:5;box-shadow:0 0 0 100vmax #000d}
+.tv.main{grid-area:1/1/2/-1;width:var(--bw);justify-self:center}
+.one .tv:not(.main) .scr::after{content:"放大";position:absolute;z-index:4;left:50%;top:50%;translate:-50% -50%;padding:6px 14px;border-radius:4px;background:#ffcf4a;color:#1b1400;font-weight:700;opacity:0;pointer-events:none}
 .one .tv:not(.main) .scr:hover::after{opacity:1}
 .pure:not(.awake) .scr::after{opacity:0!important}
 .one .ctl button+button{display:none}
@@ -72,7 +74,8 @@ button,select,.scr{-webkit-tap-highlight-color:transparent}
 #bar button:not(#boom){padding:0 8px}
 #clock{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;color:#ffcf4a;margin-right:4px}
 #next{margin-left:auto}
-#by{color:#ffcf4a;font-size:14px;font-weight:600;white-space:nowrap;text-decoration:underline;text-decoration-color:#e0342b;text-decoration-thickness:2px;text-underline-offset:4px}a#by:hover{color:#fff}
+#by{margin-left:auto;color:#ffcf4a;font-size:14px;font-weight:600;white-space:nowrap;text-decoration:underline;text-decoration-color:#e0342b;text-decoration-thickness:2px;text-underline-offset:4px}a#by:hover{color:#fff}
+#count{display:flex;align-items:baseline;gap:8px;margin-right:6px}#cl{font-size:14px;color:#f4f1ea}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}
 #boom{background:#ffcf4a;color:#1b1400;font-weight:700;height:38px;padding:0 18px;touch-action:none;user-select:none;-webkit-user-select:none}
 #boom:hover{background:#ffdc78}#boom:active{transform:scale(.93)}
@@ -80,35 +83,51 @@ button,select,.scr{-webkit-tap-highlight-color:transparent}
 #help code{display:block;background:#1b1400;color:#fff;padding:8px 10px;border-radius:4px;user-select:all;overflow-x:auto;white-space:nowrap}
 .tv.raw iframe{pointer-events:auto!important}
 .tv.raw .wait{display:none!important}
+/* 片頭廣告：讓它露出來，才按得到「略過」 */
+.tv.ad iframe{pointer-events:auto!important}
+.tv.ad .wait{display:none!important}
 #tools{display:contents}
 #tip{position:fixed;left:50%;bottom:130px;translate:-50% 0;z-index:12;width:max-content;max-width:calc(100% - 32px);padding:10px 16px;border-radius:6px;background:#ffcf4a;color:#1b1400;font-weight:700}
 @media(hover:none){.one .tv .scr::after{display:none}}
+/* 一大多小：整頁往下捲，選台列黏在上面、控制列黏在下面 */
+html:has(.flow){height:auto}
+.flow{height:auto;min-height:100dvh;overflow:visible}
+.flow #wall{align-content:start}
+.flow #go{position:sticky;top:0;z-index:7}
+.flow #bar{position:sticky;bottom:0;z-index:7}
+.flow.pure #bar{position:fixed}
+/* 一大一小：電腦上是子母畫面，小台疊在右下角 */
+@media not all and (max-width:760px) and (orientation:portrait){
+.pip .tv:not(.main){position:absolute;right:calc((100% - var(--bw))/2 + 24px);bottom:calc((100% - var(--bh))/2 + 46px);width:calc(var(--bw)*.27);z-index:6;border-radius:6px;box-shadow:0 0 0 2px #ffcf4a,0 8px 28px #000}
+.pip .tv:not(.main) .scr{flex:none;aspect-ratio:16/9}
+}
 /* 手機直拿：大台全寬固定在最上面，小台兩欄往下捲 */
 @media(max-width:760px) and (orientation:portrait){
-body{height:100dvh;padding-top:env(safe-area-inset-top)}
-#wall{grid-template:none!important;grid-template-columns:1fr 1fr!important;grid-auto-rows:max-content;align-content:start;overflow-y:auto;overscroll-behavior:contain;touch-action:manipulation}
+body{padding-top:env(safe-area-inset-top)}
+#wall{grid-template:none!important;grid-template-columns:1fr 1fr!important;grid-auto-rows:max-content;align-content:start;justify-content:stretch;gap:3px;touch-action:manipulation}
 .tv{padding:3px 3px 0}
-.scr{flex:none;aspect-ratio:16/9}
-.tv.main{grid-area:1/1/auto/-1;position:sticky;top:0;z-index:6;padding:0;box-shadow:0 6px 14px #000c}
+.tv.main{grid-area:1/1/auto/-1;width:auto;justify-self:stretch;position:sticky;top:44px;z-index:6;padding:0;box-shadow:0 6px 14px #000c}
 .strip,.strip select{height:34px}
-.strip select{font-size:16px;padding:0 4px}
+.strip select{font-size:15px;padding:0 20px 0 6px}
 .tv.main .strip{height:42px}
 .tv.main .strip select{height:42px;text-align:left;text-align-last:left;padding:0 90px 0 12px;font-size:18px}
 .tv:not(.main) .strip select{font-weight:500}
 .ctl{display:none}
 .tv.main .ctl{display:flex;opacity:1;right:8px}
+.strip::after{right:8px}
 .tv.main .ctl button{height:32px;font-size:15px;padding:0 12px}
 .tv.main.on .ctl button{background:#ffcf4a;color:#1b1400}
 .wait{font-size:15px!important}
 #bar{display:grid;grid-template-columns:auto 1fr;gap:0 10px;padding:6px 12px calc(8px + env(safe-area-inset-bottom))}
 #clock{font-size:22px;margin:0}
-#next{font-size:13px;height:38px;grid-area:1/2/3/3;justify-self:end;margin:0}
-#by{grid-area:2/1;font-size:13px!important;padding:2px 0 5px}
+#count{grid-area:1/1;margin:0}#by{grid-area:1/2;justify-self:end;align-self:center;font-size:13px!important;padding:2px 0 5px}
 #boom{grid-area:3/1/4/3;margin-top:8px;height:54px;font-size:20px}
 #tools{grid-area:4/1/5/3;display:flex;gap:6px;margin:8px -12px 0;padding:0 12px;overflow-x:auto;scrollbar-width:none}
 #tools>*{display:flex;gap:6px;flex:none;align-items:center}
 #tools button{height:38px;padding:0 12px!important;white-space:nowrap}
-#layouts,#pure,#fs{display:none!important}
+#fs,#layouts button:not([data-k^='一大']){display:none!important}
+.pip .tv:not(.main){grid-column:1/-1}
+.tv.main .strip::after{right:92px}
 }
 /* 手機橫拿 */
 @media(max-height:500px) and (orientation:landscape){
@@ -124,6 +143,13 @@ h1 span{font:700 17px/1.1 "PingFang TC","Noto Sans TC",sans-serif;color:#fff}
 .pure h1{display:none}
 @media(max-width:760px) and (orientation:portrait){h1{font-size:26px;padding:6px 12px}h1 span{font-size:16px}}
 @media(max-height:500px) and (orientation:landscape){h1{display:none}}
+#go{flex:none;display:flex;justify-content:center;background:#17151b}
+#go button{background:none;border-radius:0;width:120px;height:44px;font-size:18px;font-weight:600;color:#b9b2c2;border-bottom:3px solid #0000}
+#go button:hover{color:#fff}
+#go button[aria-pressed=true]{background:none;color:#ffdb5c;border-color:#ffdb5c}
+.pure #go{display:none}
+@media(max-width:760px) and (orientation:portrait){#go button{flex:1;width:auto}}
+@media(max-height:500px) and (orientation:landscape){#go button{height:30px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -132,16 +158,15 @@ h1 span{font:700 17px/1.1 "PingFang TC","Noto Sans TC",sans-serif;color:#fff}
 <div id="help" hidden><b>直接點兩下開啟時，YouTube 會拒絕播放（錯誤 153）。</b>請打開「終端機」貼上這行，會自動改用正確的方式開啟：
 <code>cd ~/Downloads &amp;&amp; (sleep 1; open http://localhost:8027/nye-tv-wall.html) &amp; cd ~/Downloads &amp;&amp; python3 -m http.server 8027 --bind 127.0.0.1</code></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="tube" clipPathUnits="objectBoundingBox"><path d="M.03 .014Q.5 -.014 .97 .014Q.986 .016 .988 .05Q1.012 .5 .988 .95Q.986 .984 .97 .986Q.5 1.014 .03 .986Q.014 .984 .012 .95Q-.012 .5 .012 .05Q.014 .016 .03 .014Z"/></clipPath></svg>
+<nav id="go" aria-label="切換晚會和煙火"></nav>
 <div id="wall"></div>
 <div id="tip" role="status" hidden></div>
 <canvas id="sky"></canvas>
 <div id="bar">
-<span id="clock" title="距離台灣 2027 年"></span>
-<div id="tools"><span id="presets"></span>
-<span id="layouts"></span>
-<span><button id="auto">自動導播</button><button id="crt">映像管</button><button id="pure" aria-pressed="false">純畫面</button><button id="mute">全部靜音</button><button id="fs">全螢幕</button></span></div>
+<div id="count"><small id="cl">跨年倒數</small><span id="clock"></span></div>
+<div id="tools"><span id="layouts"></span>
+<span><button id="auto" title="晚會和煙火開始時自動切到大台">自動換台</button><button id="crt" title="掃描線和曲面效果">復古</button><button id="mute">靜音</button><button id="fs">全螢幕</button></span></div>
 <button id="boom" hidden>放煙火</button>
-<button id="next"></button>
 <a id="by" href="https://bio.ilovecidu.com/" target="_blank" rel="noopener">我是七堵人祝你新年快樂</a>
 </div>
 <script>
@@ -161,12 +186,23 @@ const CH=[
 ['K40ILwr9-yk','嘉義市跨年',D31+'18:00','台灣晚會'],
 ['sKKEEsO1cRU','台南好YOUNG（TVBS）',D31+'18:00','台灣晚會'],
 ['QpAJGpK2OU0','高雄雄嗨趴（壹電視）',D31+'18:55','台灣晚會'],
-['ekDyQLcHpes','屏東東港跨年',D31+'17:30','台灣晚會'],
+['ekDyQLcHpes','屏東東港跨年（東港好鎮）',D31+'17:30','台灣晚會'],
 ['ZedaDD-tmMY','宜蘭市跨年',D31+'19:00','台灣晚會'],
 ['nKZtpu-kq9U','花蓮跨年（東森）',D31+'19:00','台灣晚會'],
 ['tE_Ggfhwon0','台東跨年',D31+'17:30','台灣晚會'],
 ['ZEMGY882CTY','台北跨年晚會（中時）',D31+'19:00','台灣晚會'],
 ['sPanxx0JRP8','宜蘭市跨年（宜蘭新聞）',D31+'20:50','台灣晚會'],
+['WySKTYsz5RQ','屏東東港跨年（民視）',D31+'17:25','台灣晚會'],
+['CMztR95lxEc','高雄雄嗨趴（中天）',D31+'16:48','台灣晚會'],
+['a2PqqR1BwOM','淡江大橋煙火（中天）',D31+'19:52','台灣煙火'],
+['FmJwDmItu2Y','淡江大橋煙火（三立）',D31+'20:00','台灣煙火'],
+['8jHgI5yWKNQ','淡江大橋超廣角（筱君台灣）',D31+'20:00','台灣煙火'],
+['A35GZbKCuBE','台北101煙火現場（中天）',D31+'16:04','台灣煙火'],
+['nn5PwwEYSwI','101＋劍湖山煙火（東森）',D31+'23:50','台灣煙火'],
+['sbn5GloIn8c','台北101煙火（知新聞）',D31+'23:57','台灣煙火'],
+['z1eiieYqhow','高雄義大煙火（知新聞）',D31+'23:45','台灣煙火'],
+['E68rRBS_nb4','劍湖山煙火（知新聞）',D31+'23:50','台灣煙火'],
+['R8mwSzwsb8M','台中麗寶跨年（民視）',D31+'23:50','台灣煙火'],
 ['-6fN3CMpabQ','淡江大橋煙火（台視）',D31+'20:27','台灣煙火'],
 ['eU_FmspT3F4','台北101煙火（台視）',D31+'23:50','台灣煙火'],
 ['yEp1J9SnHts','台北101煙火（民視）',D31+'23:50','台灣煙火'],
@@ -196,39 +232,37 @@ const CH=[
 ['M-HzzLqE8O0','倫敦煙火（BBC）',D1+'08:00','世界跨年']
 ].map(([id,name,s,group])=>({id,name,group,start:+new Date(s+':00+08:00')}));
 const by=id=>CH.find(c=>c.id===id);
-const EV=[['20:27','淡江大橋煙火','-6fN3CMpabQ'],['24:00','台北101煙火','eU_FmspT3F4']]
- .map(([t,n,id])=>{const[h,m]=t.split(':');return{t:+new Date(D31+'00:00:00+08:00')+(h*60+ +m)*6e4,n,id}});
 // 網址最後加 #demo 可以預演：10 秒後就當作跨年
 const NY=location.hash==='#demo'?Date.now()+1e4:+new Date(D1+'00:00:00+08:00');
 const PRE={
- '台灣晚會':()=>['u50KS2eRr2M','ARreFcj_WFk','QpAJGpK2OU0','sKKEEsO1cRU','TpoWVegk_-Q','zPhqwstPvJU','nKZtpu-kq9U','tE_Ggfhwon0','0ha4RoP9cfY','K40ILwr9-yk','gPkW6v9b_Uk','ZedaDD-tmMY','reytmFj6WWA','ekDyQLcHpes','CxXm4gmvFmE','_7i8vI_mVuI'],
- '零點煙火':()=>['eU_FmspT3F4','nnx5s6DxuoE','8_zJ-HQsgU0','9ZmGmObEO5g','u50KS2eRr2M','QpAJGpK2OU0','g092OWItdyI','nGiOWiAMjDk','ARreFcj_WFk','yEp1J9SnHts','sKKEEsO1cRU','nKZtpu-kq9U','TpoWVegk_-Q','zPhqwstPvJU','4qOvmkm4u_Q','_7i8vI_mVuI'],
- '現在開播':()=>{const n=Date.now();return[...CH].sort((a,b)=>rank(a,n)-rank(b,n)).map(c=>c.id)},
+ '台灣晚會':()=>[TPE,...EVE],
+ '全台煙火':()=>Date.now()<+new Date(D31+'20:45:00+08:00')
+  ?['a2PqqR1BwOM','FmJwDmItu2Y','8jHgI5yWKNQ','-6fN3CMpabQ','jTXsnMtD4Lw','A35GZbKCuBE','WySKTYsz5RQ','TpoWVegk_-Q','eU_FmspT3F4','nnx5s6DxuoE','8_zJ-HQsgU0','nn5PwwEYSwI','R8mwSzwsb8M','yEp1J9SnHts','RIeUDy29hOM','PSFGwBnU3FQ']
+  :['eU_FmspT3F4','A35GZbKCuBE','nnx5s6DxuoE','8_zJ-HQsgU0','nn5PwwEYSwI','R8mwSzwsb8M','CxXm4gmvFmE','z1eiieYqhow','yEp1J9SnHts','RIeUDy29hOM','PSFGwBnU3FQ','E68rRBS_nb4','sbn5GloIn8c','nGiOWiAMjDk','o6DfLL0G7I0','_7i8vI_mVuI'],
  '世界跨年':()=>['1cmBLPY--l4','AqN4OWOlQkA','iRVuCQgnMi4','9ZmGmObEO5g','g092OWItdyI','e9eUa-Ab06Q','M-HzzLqE8O0','ndBNcbSdlQk','RpMC4gwlzwo','qGtjCZ2ZDjM','5uZa3-RMFos','qeh6s1SbU8Q','4qOvmkm4u_Q','fWr8BOX_OkY','Rgy6RIufkCE','_7i8vI_mVuI']
 };
-// 已開播的優先（越晚開播越前面），再來是最快要開播的
-const rank=(c,n)=>(c.group.startsWith('台灣')?0:1e7)+(c.start<=n?(n-c.start)/1e9:1e6+(c.start-n)/1e6);
-// 自動導播：[時間, 大格, 其他台…]，前 8 台會出現在 1大7小
-const EVE=['QpAJGpK2OU0','ARreFcj_WFk','sKKEEsO1cRU','TpoWVegk_-Q','zPhqwstPvJU','nKZtpu-kq9U','tE_Ggfhwon0','0ha4RoP9cfY','K40ILwr9-yk','gPkW6v9b_Uk','ZedaDD-tmMY','ekDyQLcHpes','reytmFj6WWA','_7i8vI_mVuI','o6DfLL0G7I0'];
-const TPE='u50KS2eRr2M',LATE=EVE.map(i=>i==='TpoWVegk_-Q'?'reytmFj6WWA':i==='reytmFj6WWA'?'TpoWVegk_-Q':i);
+// 自動導播：[時間, 大格, 其他台…]，前 8 台會出現在一大多小
+// 台北在大格，下面先放其他五都，再放其他縣市
+const EVE=['TpoWVegk_-Q','zPhqwstPvJU','ARreFcj_WFk','sKKEEsO1cRU','QpAJGpK2OU0','tE_Ggfhwon0','0ha4RoP9cfY','nKZtpu-kq9U','K40ILwr9-yk','gPkW6v9b_Uk','ZedaDD-tmMY','WySKTYsz5RQ','reytmFj6WWA','_7i8vI_mVuI','o6DfLL0G7I0','A35GZbKCuBE'];
+const TPE='CxXm4gmvFmE',LATE=EVE.map(i=>i==='TpoWVegk_-Q'?'reytmFj6WWA':i==='reytmFj6WWA'?'TpoWVegk_-Q':i);
 const SHOW=[
- ['00:00','tE_Ggfhwon0','ekDyQLcHpes','_7i8vI_mVuI','o6DfLL0G7I0','9VyRt4E8Fkk','jTXsnMtD4Lw','sKKEEsO1cRU','K40ILwr9-yk',TPE,...EVE],
- ['18:00','sKKEEsO1cRU','K40ILwr9-yk','tE_Ggfhwon0','ekDyQLcHpes','_7i8vI_mVuI','o6DfLL0G7I0','QpAJGpK2OU0','9VyRt4E8Fkk',TPE,...EVE],
+ ['00:00','tE_Ggfhwon0','WySKTYsz5RQ','_7i8vI_mVuI','o6DfLL0G7I0','9VyRt4E8Fkk','jTXsnMtD4Lw','sKKEEsO1cRU','K40ILwr9-yk',TPE,...EVE],
+ ['18:00','sKKEEsO1cRU','K40ILwr9-yk','tE_Ggfhwon0','WySKTYsz5RQ','_7i8vI_mVuI','o6DfLL0G7I0','QpAJGpK2OU0','9VyRt4E8Fkk',TPE,...EVE],
  ['19:00',TPE,...EVE],
- ['20:27','-6fN3CMpabQ',TPE,...EVE],
+ ['20:20','a2PqqR1BwOM','FmJwDmItu2Y','8jHgI5yWKNQ','-6fN3CMpabQ',TPE,...EVE],
  ['20:42',TPE,...EVE],
  ['21:00',TPE,...LATE],
- ['23:50','eU_FmspT3F4','nnx5s6DxuoE','8_zJ-HQsgU0',TPE,'QpAJGpK2OU0','ARreFcj_WFk','nGiOWiAMjDk','sKKEEsO1cRU',...LATE],
+ ['23:50','eU_FmspT3F4','A35GZbKCuBE','nnx5s6DxuoE','8_zJ-HQsgU0','nn5PwwEYSwI',TPE,'QpAJGpK2OU0','ARreFcj_WFk','nGiOWiAMjDk','sKKEEsO1cRU',...LATE],
  ['24:20',TPE,...LATE]
-].map(([t,...ids])=>{const[h,m]=t.split(':');return{t:+new Date(D31+'00:00:00+08:00')+(h*60+ +m)*6e4,ids:[...new Set(ids)].slice(0,16)}});
+].map(([t,...ids])=>{const[h,m]=t.split(':');return{t:+new Date(D31+'00:00:00+08:00')+(h*60+ +m)*6e4,ids:[...new Set(ids)].slice(0,17)}});
 const slot=()=>SHOW.findLastIndex(x=>x.t<=Date.now());
-const LAY={'2×2':[2,4],'3×3':[3,9],'4×4':[4,16],'1大7小':[4,8]};
-const phone=matchMedia('(max-width:760px) and (orientation:portrait)'),lay=()=>phone.matches?'1大7小':S.lay;
+const LAY={'一大多小':[4,17],'一大一小':[1,2],'九宮格':[3,9],'16格':[4,16]};
+const phone=matchMedia('(max-width:760px) and (orientation:portrait)'),lay=()=>phone.matches&&S.lay!=='一大一小'?'一大多小':S.lay,one=()=>lay().startsWith('一大');
 const $=i=>document.getElementById(i),wall=$('wall');
-let S={lay:'1大7小',ids:[],extra:[]};
+let S={lay:'一大多小',ids:[],extra:[]};
 try{S={...S,...JSON.parse(localStorage.nyeWall||'{}')}}catch{}
 S.extra.forEach(c=>CH.push(c));
-if(!LAY[S.lay])S.lay='1大7小';
+if(!LAY[S.lay])S.lay='一大多小';
 const save=()=>{try{localStorage.nyeWall=JSON.stringify(S)}catch{}};
 let tiles=[],audio=null,main=null,apiReady=false;
 const hm=t=>new Date(t).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Taipei'});
@@ -247,7 +281,22 @@ let noSound=false,tipT=0;
 function tip(m){$('tip').textContent=m;$('tip').hidden=false;clearTimeout(tipT);tipT=setTimeout(()=>$('tip').hidden=true,6000)}
 function raw(t){noSound=true;t.raw=true;load(t,t.id);tip('這支手機要直接點影片，再按喇叭開聲音')}
 function load(t,id){
-  t.id=id;clearTimeout(t.tm);t.tm=0;t.el.classList.remove('live');t.el.classList.toggle('raw',!!t.raw);t.state=null;t.err=0;t.at=Date.now();t.p=null;
+  t.id=id;t.on=false;clearTimeout(t.tm);t.tm=0;t.el.classList.remove('live','ad');t.el.classList.toggle('raw',!!t.raw);t.state=null;t.err=0;t.at=Date.now();t.p=null;
+  t.el.querySelector('iframe')?.remove();
+  options(t.sel,id);label(t);pump();
+}
+// 先載大台，等它播出來（最多 8 秒）再載其他台；還沒捲到的先不載，省流量
+let gate=false,gateT=0;
+function open1(){if(!gate){gate=true;clearTimeout(gateT);pump()}}
+function pump(){
+  const first=one()?main:tiles[0];if(!first)return;
+  if(!first.on)mount(first);
+  if(!gate){if(!gateT)gateT=setTimeout(open1,8e3);return}
+  for(const t of tiles)if(!t.on&&t.vis)mount(t);
+}
+const io=new IntersectionObserver(es=>{for(const e of es)e.target.tv.vis=e.isIntersecting;pump()},{rootMargin:'250px'});
+function mount(t){
+  const id=t.id;t.on=true;t.at=Date.now();
   const f=document.createElement('iframe');
   f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
   f.referrerPolicy='strict-origin-when-cross-origin';
@@ -255,29 +304,30 @@ function load(t,id){
   if(location.protocol!=='file:')q.set('origin',location.origin);
   f.src='https://www.youtube.com/embed/'+id+'?'+q;
   f.title=by(id)?.name||id;
-  t.el.querySelector('iframe')?.remove();t.scr.prepend(f);
-  options(t.sel,id);if(apiReady)attach(t);label(t);
+  t.scr.prepend(f);
+  if(apiReady)attach(t);label(t);
 }
 function attach(t){
   const f=t.el.querySelector('iframe');
   const p=new YT.Player(f,{events:{
     onReady:()=>{if(t.p!==p)return;t.ready=true;if(audio===t&&!t.raw){t.un=Date.now();p.unMute();p.setVolume(100)}else p.mute();p.playVideo()},
-    onStateChange:e=>{if(t.p!==p)return;t.state=e.data;if(e.data===2&&!t.raw){if(audio===t&&Date.now()-t.un<2500){raw(t);return}p.playVideo()}
+    onStateChange:e=>{if(t.p!==p)return;t.state=e.data;if(e.data===1)open1();if(e.data===2&&!t.raw){if(audio===t&&Date.now()-t.un<2500){raw(t);return}p.playVideo()}
       // 等 YouTube 片名淡出後才亮出畫面
-      if(e.data===1&&!t.tm)t.tm=setTimeout(()=>t.el.classList.add('live'),4000);
+      if(e.data===1&&!t.tm)t.tm=setTimeout(()=>{t.el.classList.add('live');t.el.classList.remove('ad')},t.el.classList.contains('ad')?0:4000);
       if(e.data===0){clearTimeout(t.tm);t.tm=0;t.el.classList.remove('live')}
       label(t)},
     onError:e=>{if(t.p===p){t.err=e.data;label(t)}}
   }});
   t.p=p;t.ready=false;
 }
-window.onYouTubeIframeAPIReady=()=>{apiReady=true;tiles.forEach(attach)};
+window.onYouTubeIframeAPIReady=()=>{apiReady=true;tiles.filter(t=>t.on).forEach(attach)};
 function label(t){
   const c=by(t.id),n=Date.now();
   const soon=c&&c.start>n;
-  t.st.textContent=t.err?'這台無法播放':soon?hm(c.start)+' 開播':t.state===0?'直播已結束':'收訊中';
+  t.st.textContent=t.err?'這台無法播放':soon?hm(c.start)+' 開播':t.state===0?'直播已結束':t.on?'收訊中':'等一下就來';
+  t.el.classList.toggle('ad',t.on&&!t.el.classList.contains('live')&&!soon&&!t.err&&t.state!==0&&n-t.at>6e3);
   t.sub.textContent=soon?'還有 '+dur(c.start-n):'';
-  t.yt.hidden=soon||(!t.err&&n-t.at<2e4);t.yt.href='https://www.youtube.com/watch?v='+t.id;
+  t.yt.hidden=!t.on||soon||(!t.err&&n-t.at<2e4);t.yt.href='https://www.youtube.com/watch?v='+t.id;
   t.snd.textContent=audio===t?t.raw?'按喇叭':'有聲音':'聽這台';
   t.el.classList.toggle('on',audio===t);
 }
@@ -289,14 +339,14 @@ function listen(t){
   for(const x of tiles){if(x.p&&x.ready){if(x===audio){x.un=Date.now();x.p.unMute();x.p.setVolume(100);x.p.playVideo()}else x.p.mute()}label(x)}
 }
 function enlarge(t){
-  if(lay()==='1大7小'){
+  if(one()){
     // 跟原本的大格對調位置，其他台不動
     if(main&&main!==t){const o=main.el.style.order;main.el.style.order=t.el.style.order;t.el.style.order=o}
-    main=t;tiles.forEach(x=>x.el.classList.toggle('main',x===t));return}
+    main=t;tiles.forEach(x=>x.el.classList.toggle('main',x===t));if(gate)pump();return}
   const on=!t.el.classList.contains('full');
   tiles.forEach(x=>{x.el.classList.toggle('full',x===t&&on);x.big.textContent=x===t&&on?'縮小':'放大'});
 }
-function star(t){enlarge(t);if(!quiet&&audio!==t)listen(t)}
+function star(t){enlarge(t);if(!phone.matches)scrollTo({top:0,behavior:'smooth'});if(!quiet&&audio!==t)listen(t)}
 function pick(t){
   if(t.sel.value!=='+'){change(t,t.sel.value);return}
   const u=prompt('貼上 YouTube 網址')||'',m=u.match(/(?:v=|youtu\.be\/|live\/|embed\/|shorts\/)([\w-]{11})/)||u.trim().match(/^([\w-]{11})$/);
@@ -310,27 +360,39 @@ function tile(id){
   el.innerHTML='<div class="scr"><div class="wait"><span></span><small></small><a target="_blank" rel="noopener" hidden>到 YouTube 看</a></div><div class="glass"></div></div><div class="strip"><select aria-label="選台" title="點台名換台"></select><span class="ctl"><button></button><button>放大</button></span></div>';
   const q=x=>el.querySelector(x),[snd,big]=el.querySelectorAll('button'),t={el,scr:q('.scr'),sel:q('select'),st:q('.wait span'),sub:q('.wait small'),yt:q('.wait a'),snd,big};
   // 點畫面切聲音，點兩下放大
-  let ck=0;t.scr.onclick=e=>{if(e.target.closest('a'))return;clearTimeout(ck);if(lay()==='1大7小'){if(e.detail<2)t===main?listen(t):star(t);return}if(e.detail===1)ck=setTimeout(()=>listen(t),260);else if(e.detail===2)enlarge(t)};
+  let ck=0;t.scr.onclick=e=>{if(e.target.closest('a'))return;clearTimeout(ck);if(one()){if(e.detail<2)t===main?listen(t):star(t);return}if(e.detail===1)ck=setTimeout(()=>listen(t),260);else if(e.detail===2)enlarge(t)};
   t.sel.onchange=()=>pick(t);snd.onclick=()=>listen(t);big.onclick=()=>enlarge(t);
-  wall.append(el);load(t,id);return t;
+  el.tv=t;wall.append(el);io.observe(el);load(t,id);return t;
 }
+// 算出每台的寬度，讓畫面永遠是 16:9（外框左右共 8px，台名列加上緣共 st）
+function size(){
+  if(phone.matches)return;
+  const W=wall.clientWidth,H=wall.clientHeight,g=6,low=innerHeight<=500,st=(low?20:28)+4;
+  const wide=h=>(h-st)*16/9+8,high=w=>(w-8)*9/16+st,L=lay();
+  let bw=Math.min(W,wide(H)),grid;
+  if(L==='一大一小')grid=bw+'px';
+  else if(L==='一大多小'){bw=low?Math.min(W,wide(innerHeight-36)):W;grid='repeat(3,minmax(0,1fr))'}
+  else{const c=LAY[L][0],sw=Math.min((W-(c-1)*g)/c,wide((H-(c-1)*g)/c));grid=`repeat(${c},${sw}px)`}
+  wall.style.gridTemplateColumns=grid;
+  wall.style.setProperty('--bw',bw+'px');wall.style.setProperty('--bh',high(bw)+'px');
+}
+new ResizeObserver(size).observe(wall);
 function build(){
-  const [cols,N]=LAY[lay()],n=phone.matches?7:N; // 手機 1 大 6 小，兩欄剛好排滿
-  wall.style.gridTemplate=`repeat(${cols},minmax(0,1fr))/repeat(${cols},minmax(0,1fr))`;
+  const [cols,N]=LAY[lay()],n=lay()==='一大多小'&&!phone.matches?16:N; // 電腦一排三個、手機一排兩個，都剛好排滿
+  for(const i of [TPE,...EVE,...CH.map(c=>c.id)])if(S.ids.length<17&&!S.ids.includes(i))S.ids.push(i);
+  document.body.classList.toggle('flow',phone.matches||lay()==='一大多小');
   if(tiles.length&&main&&tiles.indexOf(main)>=n)main=null;
   // 只增減需要的格子，已經在播的不重新載入
-  while(tiles.length>n){const t=tiles.pop();if(audio===t)audio=null;t.el.remove()}
-  main=null;wall.classList.toggle('one',lay()==='1大7小');
+  while(tiles.length>n){const t=tiles.pop();if(audio===t)audio=null;io.unobserve(t.el);t.el.remove()}
+  main=null;wall.classList.toggle('one',one());wall.classList.toggle('pip',lay()==='一大一小');
   tiles.forEach((t,i)=>{t.el.style.order=i;t.el.classList.remove('full','main');t.big.textContent='放大';if(t.id!==S.ids[i])load(t,S.ids[i])});
   while(tiles.length<n){const t=tile(S.ids[tiles.length]);t.el.style.order=tiles.length;tiles.push(t)}
-  if(lay()==='1大7小')enlarge(audio||tiles[0]);
-  tiles.forEach(label);
-  for(const b of $('layouts').children)b.setAttribute('aria-pressed',b.textContent===S.lay);
+  if(one())enlarge(audio||tiles[0]);
+  size();pump();tiles.forEach(label);
+  for(const b of $('layouts').children){b.setAttribute('aria-pressed',b.dataset.k===lay())}
   save();
 }
-for(const k in PRE){const b=document.createElement('button');b.textContent=k;b.onclick=()=>{setAuto(false);S.ids=PRE[k]().slice(0,16);build()};$('presets').append(b)}
-for(const k in LAY){const b=document.createElement('button');b.textContent=k;b.onclick=()=>{S.lay=k;build()};$('layouts').append(b)}
-$('pure').onclick=e=>e.target.setAttribute('aria-pressed',document.body.classList.toggle('pure'));
+for(const k in LAY){const b=document.createElement('button');b.textContent=k;b.dataset.k=k;b.onclick=()=>{S.lay=k;build();at=-1;direct()};$('layouts').append(b)}
 let at=-1;
 phone.addEventListener('change',()=>{build();at=-1;direct()});
 if(!document.fullscreenEnabled)$('fs').hidden=true;
@@ -340,24 +402,38 @@ function direct(){
   const i=slot();if(S.auto===false||i<0||i===at)return;at=i;
   const want=SHOW[i].ids,n=tiles.length,need=want.slice(0,n),free=tiles.filter(t=>!need.includes(t.id));
   for(const id of need)if(!tiles.some(t=>t.id===id))load(free.shift(),id);
-  S.ids=[...tiles.map(t=>t.id),...want.slice(n),...want.filter(x=>!tiles.some(t=>t.id===x))].filter((x,k,a)=>a.indexOf(x)===k).slice(0,16);save();
+  S.ids=[...tiles.map(t=>t.id),...want.slice(n),...want.filter(x=>!tiles.some(t=>t.id===x))].filter((x,k,a)=>a.indexOf(x)===k).slice(0,17);save();
   const t=tiles.find(t=>t.id===want[0]);
-  if(lay()==='1大7小')enlarge(t);
+  if(one())enlarge(t);
   if(audio&&audio!==t)listen(t); // 本來就有開聲音才跟著換
 }
-$('auto').onclick=()=>{setAuto(S.auto===false);direct()};
+$('auto').onclick=()=>{const on=S.auto===false;S.off=!on;if(on)S.tab='台灣晚會';setAuto(on);direct();chipState()};
 const crt=()=>{document.body.classList.toggle('crt',S.crt!==false);$('crt').setAttribute('aria-pressed',S.crt!==false)};
 $('crt').onclick=()=>{S.crt=S.crt===false;crt();save()};crt();
 let idle;addEventListener('mousemove',()=>{document.body.classList.add('awake');clearTimeout(idle);idle=setTimeout(()=>document.body.classList.remove('awake'),2500)});
 $('mute').onclick=()=>{if(audio)listen(audio);quiet=true};
-// 1大7小：左右鍵輪流換大格，數字鍵 1～8 直接指定
+// 一大多小：左右鍵輪流換大格，數字鍵 1～8 直接指定
 addEventListener('keydown',e=>{
-  if(lay()!=='1大7小'||e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('select'))return;
-  const i=tiles.indexOf(main),k=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:/^[1-8]$/.test(e.key)?e.key-1:null;
+  if(!one()||e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('select'))return;
+  const i=tiles.indexOf(main),k=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:/^[1-8]$/.test(e.key)&&+e.key<=tiles.length?e.key-1:null;
   if(k===null)return;e.preventDefault();star(tiles[(k+tiles.length)%tiles.length])});
+// 全螢幕時順便收起選單，動一下滑鼠會回來
+addEventListener('fullscreenchange',()=>document.body.classList.toggle('pure',!!document.fullscreenElement));
 $('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
 const dur=ms=>{const s=Math.max(0,Math.ceil(ms/1e3)),p=x=>String(x).padStart(2,'0');return p(s/3600|0)+':'+p((s/60|0)%60)+':'+p(s%60)};
-let next=null;
+// 上方分頁：換整面牆。回到「晚會」時，自動換台會恢復（除非自己按過關閉）
+const TAB={台灣晚會:'晚會',全台煙火:'煙火',世界跨年:'世界'};
+for(const k in TAB){
+  const b=document.createElement('button');b.textContent=TAB[k];b.dataset.k=k;$('go').append(b);
+  b.onclick=()=>{
+    const on=k==='台灣晚會'&&!S.off,i=slot();S.tab=k;setAuto(on);
+    S.ids=(on&&i>=0?SHOW[i].ids:PRE[k]()).slice(0,17);if(on)at=i;
+    build();
+    if(one())enlarge(tiles[0]);if(audio&&audio!==tiles[0])listen(tiles[0]);
+    scrollTo({top:0,behavior:'smooth'});chipState();
+  };
+}
+function chipState(){for(const b of $('go').children)b.setAttribute('aria-pressed',b.dataset.k===(S.auto!==false?'台灣晚會':S.tab||'台灣晚會'))}
 // 煙火
 const sky=$('sky'),cx=sky.getContext('2d'),HUE=[48,8,335,200,150,280,28];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -400,21 +476,18 @@ $('boom').onpointerdown=e=>{if(e.button)return;stop();shoot();hold=setInterval(s
 for(const x of['pointerup','pointercancel','blur'])addEventListener(x,stop);
 $('boom').onclick=e=>{if(!e.detail)shoot()}; // 鍵盤 Enter／空白鍵
 $('boom').oncontextmenu=e=>e.preventDefault();
-$('next').onclick=()=>{if(!next)return;let t=tiles.find(t=>t.id===next.id);if(!t){t=main&&lay()==='1大7小'?main:audio||tiles[0];change(t,next.id,true)}if(lay()==='1大7小')enlarge(t);if(audio!==t)listen(t)};
 function tick(){
   const n=Date.now();
   if(n>=NY){$('boom').hidden=false;if(!partied&&n-NY<6e4)party()}
-  $('clock').textContent=n<NY?dur(NY-n):'2027 新年快樂';
+  $('clock').textContent=n<NY?dur(NY-n):'2027 新年快樂';$('cl').hidden=n>=NY;
   tiles.forEach(t=>{if(!t.el.classList.contains('live'))label(t)});
-  next=EV.find(e=>e.t>n-3e5);
-  $('next').hidden=!next;
-  if(next)$('next').textContent=(next.t>n?'下一場 '+next.n+' '+dur(next.t-n):next.n+' 進行中');
+  chipState();
 }
-// 過了開播時間還沒播出來的，每分鐘重新載入一次
+// 過了開播時間還沒播出來的：剛開播時重新載入一次，之後每 5 分鐘一次（太頻繁會一直重看廣告）
 setInterval(()=>{const n=Date.now();tiles.forEach(t=>{const c=by(t.id);
-  if(c&&c.start&&c.start<n&&n-c.start<72e5&&![1,2,3].includes(t.state)&&n-t.at>6e4)load(t,t.id);else label(t)})},15e3);
+  if(t.on&&c&&c.start&&c.start<n&&n-c.start<72e5&&![1,2,3].includes(t.state)&&(t.at<c.start?n-c.start>2e4:n-t.at>3e5))load(t,t.id);else label(t)})},15e3);
 if(S.auto!==false&&slot()>=0)S.ids=[...SHOW[slot()].ids];
-if(S.ids.length<16)S.ids=PRE['台灣晚會']().slice(0,16);
+if(S.ids.length<17)S.ids=PRE['台灣晚會']().slice(0,17);
 $('auto').setAttribute('aria-pressed',S.auto!==false);
 if(location.protocol==='file:')$('help').hidden=false;
 else{const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s)}
