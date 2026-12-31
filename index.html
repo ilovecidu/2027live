@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>我全都看｜2027 台灣跨年直播電視牆</title>
+<meta name="description" content="小孩子才做選擇，跨年晚會我全都看。一個畫面同時看台北、新北、桃園、台中、台南、高雄、花蓮、台東等全台跨年晚會 YouTube 直播，自動切換淡江大橋與台北101煙火，零點還能自己放煙火。">
+<meta name="author" content="我是七堵人">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#17151b">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="我是七堵人">
+<meta property="og:title" content="我全都看｜2027 台灣跨年直播電視牆">
+<meta property="og:description" content="小孩子才做選擇，跨年晚會我全都看。一個畫面同時看台北、新北、桃園、台中、台南、高雄、花蓮、台東等全台跨年晚會 YouTube 直播，自動切換淡江大橋與台北101煙火，零點還能自己放煙火。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="我全都看｜2027 台灣跨年直播電視牆">
+<meta name="twitter:description" content="小孩子才做選擇，跨年晚會我全都看。一個畫面同時看台北、新北、桃園、台中、台南、高雄、花蓮、台東等全台跨年晚會 YouTube 直播，自動切換淡江大橋與台北101煙火，零點還能自己放煙火。">
+<link rel="canonical" href="https://ilovecidu.github.io/2027live/">
+<meta property="og:url" content="https://ilovecidu.github.io/2027live/">
+<meta property="og:image" content="https://ilovecidu.github.io/2027live/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="我全都看：2027 台灣跨年電視牆">
+<meta name="twitter:image" content="https://ilovecidu.github.io/2027live/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 2l6 6 6-6' stroke='%23ffcf4a' stroke-width='2.5' fill='none'/%3E%3Crect x='2' y='8' width='28' height='21' rx='5' fill='%23e0342b'/%3E%3Crect x='5' y='11' width='22' height='15' rx='4' fill='%2315203a'/%3E%3Cpath d='M16 13v11M10.500 18.500h11M12 14.500l8 8M20 14.500l-8 8' stroke='%23ffcf4a' stroke-width='1.800'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "我全都看", "alternateName": "2027 台灣跨年直播電視牆", "description": "小孩子才做選擇，跨年晚會我全都看。一個畫面同時看台北、新北、桃園、台中、台南、高雄、花蓮、台東等全台跨年晚會 YouTube 直播，自動切換淡江大橋與台北101煙火，零點還能自己放煙火。", "inLanguage": "zh-Hant-TW", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "author": {"@type": "Organization", "name": "我是七堵人", "url": "https://bio.ilovecidu.com/"}, "url": "https://ilovecidu.github.io/2027live/", "image": "https://ilovecidu.github.io/2027live/og.jpg"}</script>
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#000;color:#f4f1ea;color-scheme:dark;font:15px/1.3 "PingFang TC","Noto Sans TC",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,select{font:inherit;color:inherit;background:#26232b;border:0;border-radius:4px;height:32px;padding:0 10px;cursor:pointer}
+button:hover,select:hover{background:#3a3541}
+button[aria-pressed=true]{background:#e0342b;color:#fff}
+:focus-visible{outline:2px solid #ffcf4a;outline-offset:1px}
+#wall{flex:1;min-height:0;display:grid;gap:3px;position:relative}
+.tv{display:flex;flex-direction:column;min-height:0;background:#141216;padding:4px 4px 0}
+.scr{flex:1;min-height:0;position:relative;overflow:hidden;background:#000;cursor:pointer}
+.scr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* 映像管：四邊微凸、掃描線、暗角、玻璃反光 */
+.crt .scr{clip-path:url(#tube)}
+.crt .scr iframe{pointer-events:none;filter:saturate(1.12) contrast(1.05)}
+.glass{display:none}
+.crt .glass{display:block;position:absolute;inset:0;z-index:3;pointer-events:none;
+background:radial-gradient(120% 90% at 28% -12%,#ffffff1c,#fff0 48%),radial-gradient(ellipse at center,#0000 58%,#00000066 100%),repeating-linear-gradient(#0000 0 2px,#00000026 2px 3px)}
+.wait{display:none}
+.crt .wait{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:8%;background:#15203a;font-size:18px;font-weight:600}
+.crt .tv.live .wait{display:none}
+.wait small{font-size:13px;font-weight:400;color:#c3cbe0}
+.wait a{color:#ffcf4a;font-size:13px;font-weight:400}
+.strip{position:relative;display:flex;align-items:center;height:28px;flex:none}
+.strip select{flex:1;appearance:none;background:none;height:28px;padding:0 6px;font-size:15px;font-weight:600;text-align:center;text-align-last:center;text-overflow:ellipsis}
+.strip option,.strip optgroup{background:#17151b}
+.ctl{position:absolute;right:2px;display:flex;gap:4px;opacity:0;background:#141216;padding-left:6px}
+.tv:hover .ctl,.ctl:focus-within{opacity:1}
+.ctl button{height:24px;font-size:13px;padding:0 8px}
+.tv.on .strip select{color:#ffcf4a}
+.tv.full{position:absolute;inset:0;z-index:5}
+.tv.main{grid-area:1/1/4/4}
+.one .tv:not(.main) .scr::after{content:"換到大格";position:absolute;z-index:4;left:50%;top:50%;translate:-50% -50%;padding:6px 14px;border-radius:4px;background:#ffcf4a;color:#1b1400;font-weight:700;opacity:0;pointer-events:none}
+.one .tv:not(.main) .scr:hover::after{opacity:1}
+.pure:not(.awake) .scr::after{opacity:0!important}
+.one .ctl button+button{display:none}
+.tv.full select,.tv.main select{font-size:18px}
+.pure #bar{position:fixed;inset:auto 0 0;z-index:9;opacity:0;pointer-events:none}
+.pure.awake #bar{opacity:1;pointer-events:auto}
+.pure:not(.awake){cursor:none}.pure:not(.awake) .scr{cursor:none}.pure:not(.awake) .ctl{opacity:0}
+#bar{flex:none;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:6px 10px;background:#17151b}
+#bar span{display:flex;gap:4px;align-items:center}
+button,select,.scr{-webkit-tap-highlight-color:transparent}
+#bar button:not(#boom){padding:0 8px}
+#clock{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;color:#ffcf4a;margin-right:4px}
+#next{margin-left:auto}
+#by{color:#ffcf4a;font-size:14px;font-weight:600;white-space:nowrap;text-decoration:underline;text-decoration-color:#e0342b;text-decoration-thickness:2px;text-underline-offset:4px}a#by:hover{color:#fff}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}
+#boom{background:#ffcf4a;color:#1b1400;font-weight:700;height:38px;padding:0 18px;touch-action:none;user-select:none;-webkit-user-select:none}
+#boom:hover{background:#ffdc78}#boom:active{transform:scale(.93)}
+#help{padding:14px 18px;background:#ffcf4a;color:#1b1400;line-height:1.6}
+#help code{display:block;background:#1b1400;color:#fff;padding:8px 10px;border-radius:4px;user-select:all;overflow-x:auto;white-space:nowrap}
+.tv.raw iframe{pointer-events:auto!important}
+.tv.raw .wait{display:none!important}
+#tools{display:contents}
+#tip{position:fixed;left:50%;bottom:130px;translate:-50% 0;z-index:12;width:max-content;max-width:calc(100% - 32px);padding:10px 16px;border-radius:6px;background:#ffcf4a;color:#1b1400;font-weight:700}
+@media(hover:none){.one .tv .scr::after{display:none}}
+/* 手機直拿：大台全寬固定在最上面，小台兩欄往下捲 */
+@media(max-width:760px) and (orientation:portrait){
+body{height:100dvh;padding-top:env(safe-area-inset-top)}
+#wall{grid-template:none!important;grid-template-columns:1fr 1fr!important;grid-auto-rows:max-content;align-content:start;overflow-y:auto;overscroll-behavior:contain;touch-action:manipulation}
+.tv{padding:3px 3px 0}
+.scr{flex:none;aspect-ratio:16/9}
+.tv.main{grid-area:1/1/auto/-1;position:sticky;top:0;z-index:6;padding:0;box-shadow:0 6px 14px #000c}
+.strip,.strip select{height:34px}
+.strip select{font-size:16px;padding:0 4px}
+.tv.main .strip{height:42px}
+.tv.main .strip select{height:42px;text-align:left;text-align-last:left;padding:0 90px 0 12px;font-size:18px}
+.tv:not(.main) .strip select{font-weight:500}
+.ctl{display:none}
+.tv.main .ctl{display:flex;opacity:1;right:8px}
+.tv.main .ctl button{height:32px;font-size:15px;padding:0 12px}
+.tv.main.on .ctl button{background:#ffcf4a;color:#1b1400}
+.wait{font-size:15px!important}
+#bar{display:grid;grid-template-columns:auto 1fr;gap:0 10px;padding:6px 12px calc(8px + env(safe-area-inset-bottom))}
+#clock{font-size:22px;margin:0}
+#next{font-size:13px;height:38px;grid-area:1/2/3/3;justify-self:end;margin:0}
+#by{grid-area:2/1;font-size:13px!important;padding:2px 0 5px}
+#boom{grid-area:3/1/4/3;margin-top:8px;height:54px;font-size:20px}
+#tools{grid-area:4/1/5/3;display:flex;gap:6px;margin:8px -12px 0;padding:0 12px;overflow-x:auto;scrollbar-width:none}
+#tools>*{display:flex;gap:6px;flex:none;align-items:center}
+#tools button{height:38px;padding:0 12px!important;white-space:nowrap}
+#layouts,#pure,#fs{display:none!important}
+}
+/* 手機橫拿 */
+@media(max-height:500px) and (orientation:landscape){
+body{padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.strip,.strip select{height:20px}.strip select,.tv.main select{font-size:12px}
+.ctl button{height:18px;font-size:12px}
+.wait{font-size:12px!important;gap:0}.wait small{font-size:11px}
+#bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:3px 8px}
+#bar>*,#tools>*{flex:none}#bar button{height:28px;font-size:13px}#clock{font-size:17px}
+}
+h1{flex:none;margin:0;display:flex;align-items:baseline;justify-content:center;gap:4px;padding:7px 12px 6px;background:#b01c16;color:#ffdb5c;font:900 30px/1.1 "PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif;letter-spacing:.04em;white-space:nowrap}
+h1 span{font:700 17px/1.1 "PingFang TC","Noto Sans TC",sans-serif;color:#fff}
+.pure h1{display:none}
+@media(max-width:760px) and (orientation:portrait){h1{font-size:26px;padding:6px 12px}h1 span{font-size:16px}}
+@media(max-height:500px) and (orientation:landscape){h1{display:none}}
+</style>
+</head>
+<body>
+<h1><span>小孩子才做選擇，</span>我全都看</h1>
+<noscript>這個電視牆需要開啟 JavaScript 才能同時播放全台跨年晚會的 YouTube 直播。</noscript>
+<div id="help" hidden><b>直接點兩下開啟時，YouTube 會拒絕播放（錯誤 153）。</b>請打開「終端機」貼上這行，會自動改用正確的方式開啟：
+<code>cd ~/Downloads &amp;&amp; (sleep 1; open http://localhost:8027/nye-tv-wall.html) &amp; cd ~/Downloads &amp;&amp; python3 -m http.server 8027 --bind 127.0.0.1</code></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="tube" clipPathUnits="objectBoundingBox"><path d="M.03 .014Q.5 -.014 .97 .014Q.986 .016 .988 .05Q1.012 .5 .988 .95Q.986 .984 .97 .986Q.5 1.014 .03 .986Q.014 .984 .012 .95Q-.012 .5 .012 .05Q.014 .016 .03 .014Z"/></clipPath></svg>
+<div id="wall"></div>
+<div id="tip" role="status" hidden></div>
+<canvas id="sky"></canvas>
+<div id="bar">
+<span id="clock" title="距離台灣 2027 年"></span>
+<div id="tools"><span id="presets"></span>
+<span id="layouts"></span>
+<span><button id="auto">自動導播</button><button id="crt">映像管</button><button id="pure" aria-pressed="false">純畫面</button><button id="mute">全部靜音</button><button id="fs">全螢幕</button></span></div>
+<button id="boom" hidden>放煙火</button>
+<button id="next"></button>
+<a id="by" href="https://bio.ilovecidu.com/" target="_blank" rel="noopener">我是七堵人祝你新年快樂</a>
+</div>
+<script>
+{
+// [id, 名稱, 開播時間(台灣), 分組]
+const D31='2026-12-31T',D1='2027-01-01T';
+const CH=[
+['u50KS2eRr2M','台北跨年晚會（中視）',D31+'19:00','台灣晚會'],
+['CxXm4gmvFmE','台北跨年晚會（台北市政府）',D31+'19:00','台灣晚會'],
+['TpoWVegk_-Q','新北淡水跨年（東森）',D31+'19:00','台灣晚會'],
+['zPhqwstPvJU','桃園跨年（中視）',D31+'19:00','台灣晚會'],
+['0ha4RoP9cfY','大新竹跨年（新竹縣政府）',D31+'19:00','台灣晚會'],
+['qi_4frDdrHA','大新竹跨年（東森）',D31+'19:00','台灣晚會'],
+['ARreFcj_WFk','台中水湳跨年（三立）',D31+'19:00','台灣晚會'],
+['reytmFj6WWA','台中麗寶跨年（三立）',D31+'21:00','台灣晚會'],
+['gPkW6v9b_Uk','彰化田中跨年（東森）',D31+'18:55','台灣晚會'],
+['K40ILwr9-yk','嘉義市跨年',D31+'18:00','台灣晚會'],
+['sKKEEsO1cRU','台南好YOUNG（TVBS）',D31+'18:00','台灣晚會'],
+['QpAJGpK2OU0','高雄雄嗨趴（壹電視）',D31+'18:55','台灣晚會'],
+['ekDyQLcHpes','屏東東港跨年',D31+'17:30','台灣晚會'],
+['ZedaDD-tmMY','宜蘭市跨年',D31+'19:00','台灣晚會'],
+['nKZtpu-kq9U','花蓮跨年（東森）',D31+'19:00','台灣晚會'],
+['tE_Ggfhwon0','台東跨年',D31+'17:30','台灣晚會'],
+['ZEMGY882CTY','台北跨年晚會（中時）',D31+'19:00','台灣晚會'],
+['sPanxx0JRP8','宜蘭市跨年（宜蘭新聞）',D31+'20:50','台灣晚會'],
+['-6fN3CMpabQ','淡江大橋煙火（台視）',D31+'20:27','台灣煙火'],
+['eU_FmspT3F4','台北101煙火（台視）',D31+'23:50','台灣煙火'],
+['yEp1J9SnHts','台北101煙火（民視）',D31+'23:50','台灣煙火'],
+['nnx5s6DxuoE','高雄義大999秒煙火（台視）',D31+'23:50','台灣煙火'],
+['RIeUDy29hOM','高雄義大999秒煙火（民視）',D31+'23:50','台灣煙火'],
+['8_zJ-HQsgU0','劍湖山煙火（台視）',D31+'23:50','台灣煙火'],
+['PSFGwBnU3FQ','劍湖山煙火（民視）',D31+'23:50','台灣煙火'],
+['nGiOWiAMjDk','全台倒數（東森）',D31+'23:00','台灣煙火'],
+['_7i8vI_mVuI','全台跨年倒數（民視）',D31+'16:00','台灣現場'],
+['o6DfLL0G7I0','全台跨年盛典（TVBS）',D31+'17:00','台灣現場'],
+['Rgy6RIufkCE','全球跨年煙火接力（TVBS）',D31+'16:00','台灣現場'],
+['9VyRt4E8Fkk','信義區現場（Taiwan Walker）',D31+'16:00','台灣現場'],
+['jTXsnMtD4Lw','淡水河岸現場（旅行貓頭鷹）',D31+'12:53','台灣現場'],
+['1cmBLPY--l4','全球即時影像巡迴（Tripwebcam）',D31+'02:07','世界即時影像'],
+['5uZa3-RMFos','雪梨港即時影像',D31+'00:00','世界即時影像'],
+['RpMC4gwlzwo','東京晴空塔即時影像',D31+'00:00','世界即時影像'],
+['qeh6s1SbU8Q','東京原宿站前即時影像',D31+'00:00','世界即時影像'],
+['g092OWItdyI','新加坡濱海灣倒數',D31+'00:00','世界跨年'],
+['AqN4OWOlQkA','雪梨午夜煙火（ABC）',D31+'20:55','世界跨年'],
+['iRVuCQgnMi4','首爾普信閣敲鐘（首爾市）',D31+'21:30','世界跨年'],
+['fWr8BOX_OkY','首爾普信閣敲鐘（SBS）',D31+'21:30','世界跨年'],
+['9ZmGmObEO5g','香港跨年倒數（官方）',D31+'23:11','世界跨年'],
+['4qOvmkm4u_Q','香港維港煙花（香港01）',D31+'23:45','世界跨年'],
+['e9eUa-Ab06Q','杜拜哈里發塔（Emaar）',D1+'01:00','世界跨年'],
+['qGtjCZ2ZDjM','巴黎香榭大道（Stillparis）',D1+'06:30','世界跨年'],
+['ndBNcbSdlQk','紐約時報廣場（官方）',D1+'07:00','世界跨年'],
+['M-HzzLqE8O0','倫敦煙火（BBC）',D1+'08:00','世界跨年']
+].map(([id,name,s,group])=>({id,name,group,start:+new Date(s+':00+08:00')}));
+const by=id=>CH.find(c=>c.id===id);
+const EV=[['20:27','淡江大橋煙火','-6fN3CMpabQ'],['24:00','台北101煙火','eU_FmspT3F4']]
+ .map(([t,n,id])=>{const[h,m]=t.split(':');return{t:+new Date(D31+'00:00:00+08:00')+(h*60+ +m)*6e4,n,id}});
+// 網址最後加 #demo 可以預演：10 秒後就當作跨年
+const NY=location.hash==='#demo'?Date.now()+1e4:+new Date(D1+'00:00:00+08:00');
+const PRE={
+ '台灣晚會':()=>['u50KS2eRr2M','ARreFcj_WFk','QpAJGpK2OU0','sKKEEsO1cRU','TpoWVegk_-Q','zPhqwstPvJU','nKZtpu-kq9U','tE_Ggfhwon0','0ha4RoP9cfY','K40ILwr9-yk','gPkW6v9b_Uk','ZedaDD-tmMY','reytmFj6WWA','ekDyQLcHpes','CxXm4gmvFmE','_7i8vI_mVuI'],
+ '零點煙火':()=>['eU_FmspT3F4','nnx5s6DxuoE','8_zJ-HQsgU0','9ZmGmObEO5g','u50KS2eRr2M','QpAJGpK2OU0','g092OWItdyI','nGiOWiAMjDk','ARreFcj_WFk','yEp1J9SnHts','sKKEEsO1cRU','nKZtpu-kq9U','TpoWVegk_-Q','zPhqwstPvJU','4qOvmkm4u_Q','_7i8vI_mVuI'],
+ '現在開播':()=>{const n=Date.now();return[...CH].sort((a,b)=>rank(a,n)-rank(b,n)).map(c=>c.id)},
+ '世界跨年':()=>['1cmBLPY--l4','AqN4OWOlQkA','iRVuCQgnMi4','9ZmGmObEO5g','g092OWItdyI','e9eUa-Ab06Q','M-HzzLqE8O0','ndBNcbSdlQk','RpMC4gwlzwo','qGtjCZ2ZDjM','5uZa3-RMFos','qeh6s1SbU8Q','4qOvmkm4u_Q','fWr8BOX_OkY','Rgy6RIufkCE','_7i8vI_mVuI']
+};
+// 已開播的優先（越晚開播越前面），再來是最快要開播的
+const rank=(c,n)=>(c.group.startsWith('台灣')?0:1e7)+(c.start<=n?(n-c.start)/1e9:1e6+(c.start-n)/1e6);
+// 自動導播：[時間, 大格, 其他台…]，前 8 台會出現在 1大7小
+const EVE=['QpAJGpK2OU0','ARreFcj_WFk','sKKEEsO1cRU','TpoWVegk_-Q','zPhqwstPvJU','nKZtpu-kq9U','tE_Ggfhwon0','0ha4RoP9cfY','K40ILwr9-yk','gPkW6v9b_Uk','ZedaDD-tmMY','ekDyQLcHpes','reytmFj6WWA','_7i8vI_mVuI','o6DfLL0G7I0'];
+const TPE='u50KS2eRr2M',LATE=EVE.map(i=>i==='TpoWVegk_-Q'?'reytmFj6WWA':i==='reytmFj6WWA'?'TpoWVegk_-Q':i);
+const SHOW=[
+ ['00:00','tE_Ggfhwon0','ekDyQLcHpes','_7i8vI_mVuI','o6DfLL0G7I0','9VyRt4E8Fkk','jTXsnMtD4Lw','sKKEEsO1cRU','K40ILwr9-yk',TPE,...EVE],
+ ['18:00','sKKEEsO1cRU','K40ILwr9-yk','tE_Ggfhwon0','ekDyQLcHpes','_7i8vI_mVuI','o6DfLL0G7I0','QpAJGpK2OU0','9VyRt4E8Fkk',TPE,...EVE],
+ ['19:00',TPE,...EVE],
+ ['20:27','-6fN3CMpabQ',TPE,...EVE],
+ ['20:42',TPE,...EVE],
+ ['21:00',TPE,...LATE],
+ ['23:50','eU_FmspT3F4','nnx5s6DxuoE','8_zJ-HQsgU0',TPE,'QpAJGpK2OU0','ARreFcj_WFk','nGiOWiAMjDk','sKKEEsO1cRU',...LATE],
+ ['24:20',TPE,...LATE]
+].map(([t,...ids])=>{const[h,m]=t.split(':');return{t:+new Date(D31+'00:00:00+08:00')+(h*60+ +m)*6e4,ids:[...new Set(ids)].slice(0,16)}});
+const slot=()=>SHOW.findLastIndex(x=>x.t<=Date.now());
+const LAY={'2×2':[2,4],'3×3':[3,9],'4×4':[4,16],'1大7小':[4,8]};
+const phone=matchMedia('(max-width:760px) and (orientation:portrait)'),lay=()=>phone.matches?'1大7小':S.lay;
+const $=i=>document.getElementById(i),wall=$('wall');
+let S={lay:'1大7小',ids:[],extra:[]};
+try{S={...S,...JSON.parse(localStorage.nyeWall||'{}')}}catch{}
+S.extra.forEach(c=>CH.push(c));
+if(!LAY[S.lay])S.lay='1大7小';
+const save=()=>{try{localStorage.nyeWall=JSON.stringify(S)}catch{}};
+let tiles=[],audio=null,main=null,apiReady=false;
+const hm=t=>new Date(t).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Taipei'});
+
+function options(sel,id){
+  sel.replaceChildren();
+  for(const g of [...new Set(CH.map(c=>c.group))]){
+    const og=document.createElement('optgroup');og.label=g;
+    for(const c of CH.filter(c=>c.group===g))og.append(new Option(c.name,c.id,false,c.id===id));
+    sel.append(og);
+  }
+  sel.append(new Option('貼上其他 YouTube 網址…','+'));
+}
+// 有些手機不准網頁自動開聲音（一開就暫停）：改成讓人直接點影片裡的喇叭
+let noSound=false,tipT=0;
+function tip(m){$('tip').textContent=m;$('tip').hidden=false;clearTimeout(tipT);tipT=setTimeout(()=>$('tip').hidden=true,6000)}
+function raw(t){noSound=true;t.raw=true;load(t,t.id);tip('這支手機要直接點影片，再按喇叭開聲音')}
+function load(t,id){
+  t.id=id;clearTimeout(t.tm);t.tm=0;t.el.classList.remove('live');t.el.classList.toggle('raw',!!t.raw);t.state=null;t.err=0;t.at=Date.now();t.p=null;
+  const f=document.createElement('iframe');
+  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+  f.referrerPolicy='strict-origin-when-cross-origin';
+  const q=new URLSearchParams({autoplay:1,mute:1,playsinline:1,rel:0,controls:t.raw?1:0,disablekb:1,fs:0,iv_load_policy:3,enablejsapi:1});
+  if(location.protocol!=='file:')q.set('origin',location.origin);
+  f.src='https://www.youtube.com/embed/'+id+'?'+q;
+  f.title=by(id)?.name||id;
+  t.el.querySelector('iframe')?.remove();t.scr.prepend(f);
+  options(t.sel,id);if(apiReady)attach(t);label(t);
+}
+function attach(t){
+  const f=t.el.querySelector('iframe');
+  const p=new YT.Player(f,{events:{
+    onReady:()=>{if(t.p!==p)return;t.ready=true;if(audio===t&&!t.raw){t.un=Date.now();p.unMute();p.setVolume(100)}else p.mute();p.playVideo()},
+    onStateChange:e=>{if(t.p!==p)return;t.state=e.data;if(e.data===2&&!t.raw){if(audio===t&&Date.now()-t.un<2500){raw(t);return}p.playVideo()}
+      // 等 YouTube 片名淡出後才亮出畫面
+      if(e.data===1&&!t.tm)t.tm=setTimeout(()=>t.el.classList.add('live'),4000);
+      if(e.data===0){clearTimeout(t.tm);t.tm=0;t.el.classList.remove('live')}
+      label(t)},
+    onError:e=>{if(t.p===p){t.err=e.data;label(t)}}
+  }});
+  t.p=p;t.ready=false;
+}
+window.onYouTubeIframeAPIReady=()=>{apiReady=true;tiles.forEach(attach)};
+function label(t){
+  const c=by(t.id),n=Date.now();
+  const soon=c&&c.start>n;
+  t.st.textContent=t.err?'這台無法播放':soon?hm(c.start)+' 開播':t.state===0?'直播已結束':'收訊中';
+  t.sub.textContent=soon?'還有 '+dur(c.start-n):'';
+  t.yt.hidden=soon||(!t.err&&n-t.at<2e4);t.yt.href='https://www.youtube.com/watch?v='+t.id;
+  t.snd.textContent=audio===t?t.raw?'按喇叭':'有聲音':'聽這台';
+  t.el.classList.toggle('on',audio===t);
+}
+let quiet=false; // 自己按過靜音，換大格時就不自動出聲
+function listen(t){
+  audio=audio===t?null:t;quiet=!audio;
+  for(const x of tiles)if(x.raw&&x!==audio){x.raw=false;load(x,x.id)}
+  if(audio&&noSound){raw(audio);tiles.forEach(label);for(const x of tiles)if(x!==audio&&x.ready)x.p.mute();return}
+  for(const x of tiles){if(x.p&&x.ready){if(x===audio){x.un=Date.now();x.p.unMute();x.p.setVolume(100);x.p.playVideo()}else x.p.mute()}label(x)}
+}
+function enlarge(t){
+  if(lay()==='1大7小'){
+    // 跟原本的大格對調位置，其他台不動
+    if(main&&main!==t){const o=main.el.style.order;main.el.style.order=t.el.style.order;t.el.style.order=o}
+    main=t;tiles.forEach(x=>x.el.classList.toggle('main',x===t));return}
+  const on=!t.el.classList.contains('full');
+  tiles.forEach(x=>{x.el.classList.toggle('full',x===t&&on);x.big.textContent=x===t&&on?'縮小':'放大'});
+}
+function star(t){enlarge(t);if(!quiet&&audio!==t)listen(t)}
+function pick(t){
+  if(t.sel.value!=='+'){change(t,t.sel.value);return}
+  const u=prompt('貼上 YouTube 網址')||'',m=u.match(/(?:v=|youtu\.be\/|live\/|embed\/|shorts\/)([\w-]{11})/)||u.trim().match(/^([\w-]{11})$/);
+  if(!m){t.sel.value=t.id;if(u)alert('這個網址裡找不到影片');return}
+  if(!by(m[1])){const c={id:m[1],name:prompt('幫這台取個名字')||m[1],group:'自己加的',start:0};CH.push(c);S.extra.push(c)}
+  change(t,m[1]);
+}
+function change(t,id,byShow){if(!byShow)setAuto(false);load(t,id);S.ids[tiles.indexOf(t)]=id;save()}
+function tile(id){
+  const el=document.createElement('div');el.className='tv';
+  el.innerHTML='<div class="scr"><div class="wait"><span></span><small></small><a target="_blank" rel="noopener" hidden>到 YouTube 看</a></div><div class="glass"></div></div><div class="strip"><select aria-label="選台" title="點台名換台"></select><span class="ctl"><button></button><button>放大</button></span></div>';
+  const q=x=>el.querySelector(x),[snd,big]=el.querySelectorAll('button'),t={el,scr:q('.scr'),sel:q('select'),st:q('.wait span'),sub:q('.wait small'),yt:q('.wait a'),snd,big};
+  // 點畫面切聲音，點兩下放大
+  let ck=0;t.scr.onclick=e=>{if(e.target.closest('a'))return;clearTimeout(ck);if(lay()==='1大7小'){if(e.detail<2)t===main?listen(t):star(t);return}if(e.detail===1)ck=setTimeout(()=>listen(t),260);else if(e.detail===2)enlarge(t)};
+  t.sel.onchange=()=>pick(t);snd.onclick=()=>listen(t);big.onclick=()=>enlarge(t);
+  wall.append(el);load(t,id);return t;
+}
+function build(){
+  const [cols,N]=LAY[lay()],n=phone.matches?7:N; // 手機 1 大 6 小，兩欄剛好排滿
+  wall.style.gridTemplate=`repeat(${cols},minmax(0,1fr))/repeat(${cols},minmax(0,1fr))`;
+  if(tiles.length&&main&&tiles.indexOf(main)>=n)main=null;
+  // 只增減需要的格子，已經在播的不重新載入
+  while(tiles.length>n){const t=tiles.pop();if(audio===t)audio=null;t.el.remove()}
+  main=null;wall.classList.toggle('one',lay()==='1大7小');
+  tiles.forEach((t,i)=>{t.el.style.order=i;t.el.classList.remove('full','main');t.big.textContent='放大';if(t.id!==S.ids[i])load(t,S.ids[i])});
+  while(tiles.length<n){const t=tile(S.ids[tiles.length]);t.el.style.order=tiles.length;tiles.push(t)}
+  if(lay()==='1大7小')enlarge(audio||tiles[0]);
+  tiles.forEach(label);
+  for(const b of $('layouts').children)b.setAttribute('aria-pressed',b.textContent===S.lay);
+  save();
+}
+for(const k in PRE){const b=document.createElement('button');b.textContent=k;b.onclick=()=>{setAuto(false);S.ids=PRE[k]().slice(0,16);build()};$('presets').append(b)}
+for(const k in LAY){const b=document.createElement('button');b.textContent=k;b.onclick=()=>{S.lay=k;build()};$('layouts').append(b)}
+$('pure').onclick=e=>e.target.setAttribute('aria-pressed',document.body.classList.toggle('pure'));
+let at=-1;
+phone.addEventListener('change',()=>{build();at=-1;direct()});
+if(!document.fullscreenEnabled)$('fs').hidden=true;
+function setAuto(on){S.auto=on;at=-1;$('auto').setAttribute('aria-pressed',on);save()}
+// 換節目：已經在牆上的台留著繼續播，只換掉不需要的
+function direct(){
+  const i=slot();if(S.auto===false||i<0||i===at)return;at=i;
+  const want=SHOW[i].ids,n=tiles.length,need=want.slice(0,n),free=tiles.filter(t=>!need.includes(t.id));
+  for(const id of need)if(!tiles.some(t=>t.id===id))load(free.shift(),id);
+  S.ids=[...tiles.map(t=>t.id),...want.slice(n),...want.filter(x=>!tiles.some(t=>t.id===x))].filter((x,k,a)=>a.indexOf(x)===k).slice(0,16);save();
+  const t=tiles.find(t=>t.id===want[0]);
+  if(lay()==='1大7小')enlarge(t);
+  if(audio&&audio!==t)listen(t); // 本來就有開聲音才跟著換
+}
+$('auto').onclick=()=>{setAuto(S.auto===false);direct()};
+const crt=()=>{document.body.classList.toggle('crt',S.crt!==false);$('crt').setAttribute('aria-pressed',S.crt!==false)};
+$('crt').onclick=()=>{S.crt=S.crt===false;crt();save()};crt();
+let idle;addEventListener('mousemove',()=>{document.body.classList.add('awake');clearTimeout(idle);idle=setTimeout(()=>document.body.classList.remove('awake'),2500)});
+$('mute').onclick=()=>{if(audio)listen(audio);quiet=true};
+// 1大7小：左右鍵輪流換大格，數字鍵 1～8 直接指定
+addEventListener('keydown',e=>{
+  if(lay()!=='1大7小'||e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('select'))return;
+  const i=tiles.indexOf(main),k=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:/^[1-8]$/.test(e.key)?e.key-1:null;
+  if(k===null)return;e.preventDefault();star(tiles[(k+tiles.length)%tiles.length])});
+$('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
+const dur=ms=>{const s=Math.max(0,Math.ceil(ms/1e3)),p=x=>String(x).padStart(2,'0');return p(s/3600|0)+':'+p((s/60|0)%60)+':'+p(s%60)};
+let next=null;
+// 煙火
+const sky=$('sky'),cx=sky.getContext('2d'),HUE=[48,8,335,200,150,280,28];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let rockets=[],sparks=[],raf=0,last=0,shots=0,partied=false;
+const fit=()=>{sky.width=innerWidth;sky.height=innerHeight};addEventListener('resize',fit);fit();
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function launch(x=rnd(.08,.92)*innerWidth){
+  if(rockets.length>40)return;
+  const ty=rnd(.1,.5)*innerHeight,h=innerHeight-ty,time=rnd(.65,.95);
+  rockets.push({x,y:innerHeight,vx:rnd(-.12,.12)*innerWidth/time,vy:-h/time,left:time,hue:HUE[rnd(0,HUE.length)|0]});
+  if(!raf){last=performance.now();raf=requestAnimationFrame(draw)}
+}
+function burst(o){
+  const n=sparks.length>1800?35:90,v=rnd(.24,.42)*Math.min(innerWidth,innerHeight),ring=Math.random()<.25,h2=Math.random()<.4?HUE[rnd(0,HUE.length)|0]:o.hue;
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2,k=ring?rnd(.94,1):Math.sqrt(Math.random()),life=rnd(1,1.9);
+    sparks.push({x:o.x,y:o.y,vx:Math.cos(a)*v*k*1.6,vy:Math.sin(a)*v*k*1.6,life,max:life,hue:i%2?o.hue:h2})}
+}
+function draw(now){
+  const d=Math.min(.04,(now-last)/1e3);last=now;
+  cx.clearRect(0,0,sky.width,sky.height);cx.globalCompositeOperation='lighter';cx.lineCap='round';
+  rockets=rockets.filter(o=>{o.x+=o.vx*d;o.y+=o.vy*d;o.left-=d;
+    cx.strokeStyle='#ffe9b0';cx.lineWidth=2.5;cx.beginPath();cx.moveTo(o.x,o.y);cx.lineTo(o.x-o.vx*.05,o.y-o.vy*.05);cx.stroke();
+    if(o.left<=0)burst(o);return o.left>0});
+  const drag=Math.exp(-1.9*d);
+  sparks=sparks.filter(p=>{p.vx*=drag;p.vy=p.vy*drag+130*d;p.x+=p.vx*d;p.y+=p.vy*d;p.life-=d;
+    const q=Math.max(0,p.life/p.max);
+    cx.strokeStyle=`hsla(${p.hue},100%,${55+q*30}%,${Math.min(1,q*1.6)})`;cx.lineWidth=1+q*2;
+    cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-p.vx*.07,p.y-p.vy*.07);cx.stroke();return p.life>0});
+  if(rockets.length||sparks.length)raf=requestAnimationFrame(draw);else{raf=0;cx.clearRect(0,0,sky.width,sky.height)}
+}
+// 零點自動放 60 秒，前 10 秒最密
+function party(){
+  partied=true;if(calm)return;
+  const t0=Date.now();for(let i=0;i<7;i++)launch((i+.5)/7*innerWidth);
+  (function go(){const e=Date.now()-t0;if(e>6e4)return;if(!document.hidden)launch();setTimeout(go,e<1e4?rnd(90,260):rnd(350,900))})();
+}
+const shoot=()=>{const b=$('boom').getBoundingClientRect();shots++;$('boom').textContent='放煙火 ×'+shots;launch(Math.random()<.5?b.x+b.width/2:undefined)};
+let hold=0;const stop=()=>{clearInterval(hold);hold=0};
+$('boom').onpointerdown=e=>{if(e.button)return;stop();shoot();hold=setInterval(shoot,130)};
+for(const x of['pointerup','pointercancel','blur'])addEventListener(x,stop);
+$('boom').onclick=e=>{if(!e.detail)shoot()}; // 鍵盤 Enter／空白鍵
+$('boom').oncontextmenu=e=>e.preventDefault();
+$('next').onclick=()=>{if(!next)return;let t=tiles.find(t=>t.id===next.id);if(!t){t=main&&lay()==='1大7小'?main:audio||tiles[0];change(t,next.id,true)}if(lay()==='1大7小')enlarge(t);if(audio!==t)listen(t)};
+function tick(){
+  const n=Date.now();
+  if(n>=NY){$('boom').hidden=false;if(!partied&&n-NY<6e4)party()}
+  $('clock').textContent=n<NY?dur(NY-n):'2027 新年快樂';
+  tiles.forEach(t=>{if(!t.el.classList.contains('live'))label(t)});
+  next=EV.find(e=>e.t>n-3e5);
+  $('next').hidden=!next;
+  if(next)$('next').textContent=(next.t>n?'下一場 '+next.n+' '+dur(next.t-n):next.n+' 進行中');
+}
+// 過了開播時間還沒播出來的，每分鐘重新載入一次
+setInterval(()=>{const n=Date.now();tiles.forEach(t=>{const c=by(t.id);
+  if(c&&c.start&&c.start<n&&n-c.start<72e5&&![1,2,3].includes(t.state)&&n-t.at>6e4)load(t,t.id);else label(t)})},15e3);
+if(S.auto!==false&&slot()>=0)S.ids=[...SHOW[slot()].ids];
+if(S.ids.length<16)S.ids=PRE['台灣晚會']().slice(0,16);
+$('auto').setAttribute('aria-pressed',S.auto!==false);
+if(location.protocol==='file:')$('help').hidden=false;
+else{const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s)}
+build();direct();tick();setInterval(()=>{tick();direct()},1e3);
+}
+</script>
+</body>
+</html>
